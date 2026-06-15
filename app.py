@@ -15,15 +15,13 @@ while True:
             vehicles.append(add_veh)
 
         elif choice == 2:
-            result = '\n'.join(vehicles)
             if not vehicles:
                 print("Its Empty!")
             else:   
-                print("Vehicle Models:\n")
-                
-                print(result)
-                
-                input()
+               for vehicle in vehicles:
+                print("Veh in DB:\n")
+                print(vehicle)
+
         elif choice == 3:
             search = input("Enter vehicle model:").upper()
             if search in vehicles:
