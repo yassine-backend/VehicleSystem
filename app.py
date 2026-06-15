@@ -85,7 +85,6 @@ def laod_db(filename="data.json"):
             json.dump({}, f)
         return {}
 laod_db()
-save_db()
 
 while True: 
     print("\n=== Vehicle System ===")
