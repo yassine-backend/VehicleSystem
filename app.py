@@ -8,25 +8,26 @@ def add_veh():
                   print("Veh Alrady in DB if its other one pls add Modelnumber or uniquecharacter to it ")
                   return
             km = int(input("Enter KM : "))
+            year = int(input("What year is the car: "))
+            color = str(input("Color of the car : "))
             if km >=0:
-                vehicles[add_veh] = km
+                vehicles[add_veh] = dict(year_value=year, color=color, km_v=km)
                 print("Done!")
             else:
                 print("KM need to be equal or more then 0")
 
 def show_veh():
     if not vehicles:
-                print("Its Empty!")
-    else:   
-        for key in vehicles:
-           item_str = str(vehicles[key])
-           print("Model:",key," - ","km:",item_str)
+         print("Its Empty")
+         return
+    for i in vehicles:
+         print("Model:",i , "Year:", vehicles[i]["year_value"], "Color:", vehicles[i]["color"], "km:", vehicles[i]["km_v"])
 
 def find_veh():
  search = input("Enter vehicle model:").upper()
  if search in vehicles:
-        item_str = str(vehicles[search])
-        print("Model:",search," - ","km:",item_str)
+        for i in vehicles:
+         print("Model:",i , "Year:", vehicles[i]["year_value"], "Color:", vehicles[i]["color"], "km:", vehicles[i]["km_v"])
  else:
      print("Not Found!")
 
@@ -43,8 +44,7 @@ def km_value():
                 print("Its Empty!")
      else:   
                 for key in vehicles:
-                   item_str = str(vehicles[key])
-                   print("Model:",key," - ","km:",item_str)
+                    print("Model:",key , "Year:", vehicles[key]["year_value"], "Color:", vehicles[key]["color"], "km:", vehicles[key]["km_v"])
 
                 model = input("Choose veh by name to change the km value:").upper()
                 if model not in  vehicles:
@@ -55,7 +55,7 @@ def km_value():
                       print("Invalid Value! need to be 0 or greater")
                       return
                 if model in vehicles:
-                    vehicles[model] = newkm
+                    vehicles[model]["km_v"] = newkm
                     print("Done")
                 else:
                     print("Veh not found!!")
@@ -84,7 +84,8 @@ def laod_db(filename="data.json"):
         with open(filename, "w") as f:
             json.dump({}, f)
         return {}
-laod_db()
+
+vehicles = laod_db()
 
 while True: 
     print("\n=== Vehicle System ===")
@@ -98,7 +99,7 @@ while True:
         choice = int(input())
         if choice == 1:
             add_veh()
-
+            save_db()
         elif choice == 2:
             show_veh()     
 
@@ -107,10 +108,10 @@ while True:
 
         elif choice == 4:
             del_veh()
-
+            save_db()
         elif choice == 5:
             km_value()
-
+            save_db()
         elif choice == 6:
                 exit_program()
                 break
