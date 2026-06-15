@@ -7,6 +7,8 @@ A Python project created to practice programming fundamentals and software devel
 - Add vehicles
 - Update vehicle mileage
 - Search vehicles
+- Show Vehicles in DB
+- Save and Load DB
 - Delete vehicles
 
 ## Technologies
