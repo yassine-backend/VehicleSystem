@@ -9,7 +9,10 @@ def add_veh():
                   return
             km = int(input("Enter KM : "))
             year = int(input("What year is the car: "))
-            color = str(input("Color of the car : "))
+            color = str(input("Color of the car : ")).upper()
+            if year <0 or year >9999:
+                  print("Please put Valid Year")
+                  return
             if km >=0:
                 vehicles[add_veh] = dict(year_value=year, color=color, km_v=km)
                 print("Done!")
@@ -26,8 +29,7 @@ def show_veh():
 def find_veh():
  search = input("Enter vehicle model:").upper()
  if search in vehicles:
-        for i in vehicles:
-         print("Model:",i , "Year:", vehicles[i]["year_value"], "Color:", vehicles[i]["color"], "km:", vehicles[i]["km_v"])
+         print("Model:",search , "Year:", vehicles[search]["year_value"], "Color:", vehicles[search]["color"], "km:", vehicles[search]["km_v"])
  else:
      print("Not Found!")
 
@@ -54,17 +56,14 @@ def km_value():
                 if newkm <0:
                       print("Invalid Value! need to be 0 or greater")
                       return
-                if model in vehicles:
-                    vehicles[model]["km_v"] = newkm
-                    print("Done")
-                else:
-                    print("Veh not found!!")
-
+               
+                vehicles[model]["km_v"] = newkm
+                print("Done")
+              
 def exit_program():
       with open("data.json", "w") as f:
         json.dump(vehicles, f)
       print("DB SAVED!! - GoodBye <3")
-
 
 def save_db():
            with open("data.json", "w") as f:
